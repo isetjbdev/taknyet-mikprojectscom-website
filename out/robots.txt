@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://mikprojects.com
+Sitemap: https://mikprojects.com/sitemap.xml

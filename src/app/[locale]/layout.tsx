@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { LocaleLang } from "@/components/locale-lang";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { isLocale, locales, type Locale } from "@/lib/content";
+import { company, copy, isLocale, locales, type Locale } from "@/lib/content";
 
 export async function generateMetadata({
   params,
@@ -44,9 +44,23 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+  const t = copy(locale);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: company.name,
+    url: `https://mikprojects.com/${locale}/`,
+    email: company.email,
+    image: "https://mikprojects.com/images/hero-port.jpg",
+    description: t.footerLine,
+    areaServed: { "@type": "Country", name: company.country[locale] },
+    address: { "@type": "PostalAddress", addressCountry: "TN" },
+    inLanguage: locale,
+  };
 
   return (
     <div className="flex min-h-full flex-col">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <LocaleLang locale={locale} />
       <SiteHeader locale={locale as Locale} />
       <main className="flex-1">{children}</main>

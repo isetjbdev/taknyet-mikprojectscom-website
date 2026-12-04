@@ -39,11 +39,11 @@ export function ContactForm({ locale }: { locale: Locale }) {
 
   if (sent) {
     return (
-      <div className="rounded-2xl border border-border bg-card p-6" role="status">
+      <div className="rounded-[32px] bg-card p-6 shadow-[0_18px_50px_-32px_rgba(42,47,110,0.45)] sm:p-8" role="status">
         <h2 className="font-display text-3xl text-primary">{t.formSuccessTitle}</h2>
         <p className="mt-3 text-muted-foreground">{t.formSuccess}</p>
         <Button
-          className="mt-6 h-10 px-4"
+          className="mt-6 h-10 rounded-full px-4"
           variant="outline"
           onClick={() => {
             setSent(false);
@@ -57,7 +57,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4 rounded-2xl border border-border bg-card p-6" noValidate>
+    <form onSubmit={onSubmit} className="space-y-4 rounded-[32px] bg-card p-6 shadow-[0_18px_50px_-32px_rgba(42,47,110,0.45)] sm:p-8" noValidate>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="name">{t.formName}</Label>
@@ -108,7 +108,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
         />
         {errors.message ? <p className="text-sm text-destructive">{errors.message}</p> : null}
       </div>
-      <Button type="submit" className="h-10 px-5" disabled={pending}>
+      <Button type="submit" className="h-11 rounded-full px-5" disabled={pending}>
         {pending ? t.formSending : t.formSubmit}
       </Button>
     </form>
